@@ -2057,39 +2057,39 @@ end
 end PEqualNP.Outside.L_meta_61197_aux.Integration
 
 theorem PEqualNP.Outside.L_meta_61197 :
-letI : ∀ p : Prop, Decidable p := Classical.propDecidable
-∀ q v m : Nat, 3 ≤ q → ∀ tail head : Fin m → Fin v,
-  let c := (q + 1) * v + 3 * q * m
-  let P := Fin c
-  let B := Fin (2 * v + 6 * m)
-  let T := Sum B (Fin m)
-  let N := Fin q
-  let maj := fun a b d : Bool => (a && b) || (a && d) || (b && d)
-  ∃ (root : Fin v → P) (start : T → Nat) (extra : T → Finset P),
-    let block := fun i : T => Finset.univ.filter (fun p : P =>
-      start i ≤ p.val ∧ p.val < start i + (q - (extra i).card))
-    let view := fun i : T => block i ∪ extra i
-    let serves := fun (A : Finset (Fin m)) (s : N → P → Bool) =>
-      let live := fun i : T => Sum.elim (fun _ : B => True) (fun e => e ∈ A) i
-      ∀ g : N → T → Bool, ∃ R : T → (P → Bool) → Bool → Prop,
-        (∀ i a b d x y z, R i a x → R i b y → R i d z →
-          R i (fun p => maj (a p) (b p) (d p)) (maj x y z)) ∧
-        ∀ i, live i → ∀ u z, (∃ w, R i w z ∧ ∀ p ∈ view i, w p = s u p) ↔ z = g u i
-    let names := fun (s : N → P → Bool) (f : Fin v → N) =>
-      ∀ x a, a ≠ f x → s a (root x) ≠ s (f x) (root x)
-    Function.Injective root ∧
-    (∀ i, (extra i).card ≤ 1 ∧ Disjoint (extra i) (block i) ∧ (view i).card = q) ∧
-    (∀ i j p, p ∈ extra i → p ∈ extra j → i = j) ∧
-    (∀ p : P, (∃ b : B, p ∈ view (Sum.inl b)) ∧
-      (Finset.univ.filter (fun i : T => p ∈ view i)).card ≤ 3) ∧
-    ∀ A : Finset (Fin m),
-      (∀ s, serves A s → ∃! f, names s f) ∧
-      ∀ f : Fin v → N,
-        (Finset.univ.filter (fun s : N → P → Bool => serves A s ∧ names s f)).card =
-          if ∀ e ∈ A, f (tail e) ≠ f (head e) then
-            2 ^ c * (q - 1).factorial ^ (v + 3 * m - A.card) *
-              (q - 2).factorial ^ A.card
-          else 0 := by
+  letI : ∀ p : Prop, Decidable p := Classical.propDecidable
+  ∀ q v m : Nat, 3 ≤ q → ∀ tail head : Fin m → Fin v,
+    let c := (q + 1) * v + 3 * q * m
+    let P := Fin c
+    let B := Fin (2 * v + 6 * m)
+    let T := Sum B (Fin m)
+    let N := Fin q
+    let maj := fun a b d : Bool => (a && b) || (a && d) || (b && d)
+    ∃ (root : Fin v → P) (start : T → Nat) (extra : T → Finset P),
+      let block := fun i : T => Finset.univ.filter (fun p : P =>
+        start i ≤ p.val ∧ p.val < start i + (q - (extra i).card))
+      let view := fun i : T => block i ∪ extra i
+      let serves := fun (A : Finset (Fin m)) (s : N → P → Bool) =>
+        let live := fun i : T => Sum.elim (fun _ : B => True) (fun e => e ∈ A) i
+        ∀ g : N → T → Bool, ∃ R : T → (P → Bool) → Bool → Prop,
+          (∀ i a b d x y z, R i a x → R i b y → R i d z →
+            R i (fun p => maj (a p) (b p) (d p)) (maj x y z)) ∧
+          ∀ i, live i → ∀ u z, (∃ w, R i w z ∧ ∀ p ∈ view i, w p = s u p) ↔ z = g u i
+      let names := fun (s : N → P → Bool) (f : Fin v → N) =>
+        ∀ x a, a ≠ f x → s a (root x) ≠ s (f x) (root x)
+      Function.Injective root ∧
+      (∀ i, (extra i).card ≤ 1 ∧ Disjoint (extra i) (block i) ∧ (view i).card = q) ∧
+      (∀ i j p, p ∈ extra i → p ∈ extra j → i = j) ∧
+      (∀ p : P, (∃ b : B, p ∈ view (Sum.inl b)) ∧
+        (Finset.univ.filter (fun i : T => p ∈ view i)).card ≤ 3) ∧
+      ∀ A : Finset (Fin m),
+        (∀ s, serves A s → ∃! f, names s f) ∧
+        ∀ f : Fin v → N,
+          (Finset.univ.filter (fun s : N → P → Bool => serves A s ∧ names s f)).card =
+            if ∀ e ∈ A, f (tail e) ≠ f (head e) then
+              2 ^ c * (q - 1).factorial ^ (v + 3 * m - A.card) *
+                (q - 2).factorial ^ A.card
+            else 0 := by
   exact PEqualNP.Outside.L_meta_61197_aux.Integration.assembleExact
     (fun q v m hq => PEqualNP.Outside.L_meta_61197_aux.Integration.privatePinsCriterion hq)
     (fun q v m hq tail head =>
